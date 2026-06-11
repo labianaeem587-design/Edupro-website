@@ -1,0 +1,268 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins', sans-serif;
+}
+
+body{
+    background:#0f172a;
+    color:white;
+    overflow-x:hidden;
+}
+
+/* NAVBAR */
+nav{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:15px 50px;
+    background:linear-gradient(90deg,#4f46e5,#06b6d4);
+    position:fixed;
+    width:100%;
+    top:0;
+    z-index:1000;
+}
+
+nav .logo{
+    font-size:30px;
+    font-weight:700;
+    color:white;
+  filter: drop-shadow(0 0 5px black);
+  
+   
+  
+text-shadow: 
+    -2px -2px 0 black,
+     2px -2px 0 black,
+    -2px 2px 0 black,
+     2px 2px 0 black;
+
+
+
+}
+
+
+nav ul{
+    display:flex;
+    gap:25px;
+    list-style:none;
+}
+
+nav ul li a{
+    color:white;
+    text-decoration:none;
+    font-weight:500;
+}
+
+nav ul li a:hover{
+    color:yellow;
+}
+
+/* SLIDER */
+.slider{
+    height:100vh;
+    position:relative;
+    margin-top:70px;
+    overflow:hidden;
+}
+
+.slide{
+    position:absolute;
+    width:100%;
+    height:100%;
+    opacity:0;
+    transition:1s ease-in-out;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    background-size:cover;
+    background-position:center;
+}
+
+.slide.active{
+    opacity:1;
+}
+
+.slide::after{
+    content:"";
+    position:absolute;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.6);
+}
+
+.slide-content{
+    position:relative;
+    z-index:2;
+    max-width:700px;
+}
+
+.slide-content h1{
+    font-size:45px;
+    margin-bottom:15px;
+}
+
+.slide-content p{
+    font-size:18px;
+    margin-bottom:20px;
+    color:#ddd;
+}
+
+/* BUTTON */
+.btn{
+    padding:12px 25px;
+    background:linear-gradient(90deg,#06b6d4,#4f46e5);
+    border:none;
+    color:white;
+    border-radius:30px;
+    cursor:pointer;
+    transition:0.3s;
+    font-weight:600;
+}
+
+.btn:hover{
+    transform:scale(1.1);
+}
+
+/* FOOTER */
+footer{
+    background:#111827;
+    padding:50px 20px;
+    border-top:1px solid #333;
+}
+
+.footer-container{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:30px;
+}
+
+.footer-box h3{
+    margin-bottom:15px;
+}
+
+.footer-box p, .footer-box a{
+    color:#ccc;
+    text-decoration:none;
+    display:block;
+    margin-bottom:8px;
+}
+
+.newsletter input{
+    padding:10px;
+    width:80%;
+    border:none;
+    border-radius:5px;
+    margin-top:10px;
+}
+
+.newsletter button{
+    margin-top:10px;
+    padding:10px 15px;
+    border:none;
+    background:#06b6d4;
+    color:white;
+    border-radius:5px;
+}
+
+/* SOCIAL ICONS */
+.social i{
+    font-size:20px;
+    margin-right:10px;
+    cursor:pointer;
+}
+
+.social i:hover{
+    color:#06b6d4;
+}
+
+/* BACK TO TOP */
+#topBtn{
+    position:fixed;
+    bottom:20px;
+    right:20px;
+    padding:12px 15px;
+    border:none;
+    border-radius:50%;
+    background:linear-gradient(90deg,#4f46e5,#06b6d4);
+    color:white;
+    cursor:pointer;
+    display:none;
+}
+
+/* Mobile Menu Icon */
+.menu-toggle {
+    display: none;
+    font-size: 26px;
+    cursor: pointer;
+    color: white;
+}
+
+/* Responsive for Mobile */
+@media (max-width: 768px) {
+    nav {
+        padding: 15px 20px;
+    }
+
+    nav .logo {
+        font-size: 24px;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    nav .nav-links {
+        position: absolute;
+        top: 70px;
+        left: 0;
+        width: 100%;
+        background: linear-gradient(90deg,#4f46e5,#06b6d4);
+        flex-direction: column;
+        align-items: center;
+        gap: 0;
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.4s ease;
+        z-index: 999;
+    }
+
+    nav .nav-links.active {
+        max-height: 300px;
+        padding: 15px 0;
+    }
+
+    nav .nav-links li {
+        width: 100%;
+        text-align: center;
+        padding: 12px 0;
+    }
+
+    nav .nav-links li a {
+        display: block;
+        width: 100%;
+    }
+
+    .slide-content h1 {
+        font-size: 28px;
+    }
+    .slide-content p {
+        font-size: 16px;
+        padding: 0 15px;
+    }
+}
+
+@media (max-width: 480px) {
+    .slide-content h1 {
+        font-size: 24px;
+    }
+    .btn {
+        padding: 10px 20px;
+        font-size: 14px;
+    }
+    .newsletter input {
+        width: 100%;
+    }
+}
